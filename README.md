@@ -1,93 +1,216 @@
-# sistema gacha
+# ⚔️ Sistema Gacha RPG
 
+Projeto acadêmico que simula um sistema **Gacha** semelhante a *Genshin Impact*, *Fate Grand Order* e *Solo Leveling*. O jogador realiza invocações para obter personagens de diferentes raridades, que são armazenados em um inventário em memória.
 
+## Tecnologias
 
-## Getting started
+- **Backend:** Java 17, Maven, POO pura (sem banco de dados, dados em memória, servidor HTTP do próprio JDK)
+- **Frontend:** HTML, CSS e JavaScript puro (Fetch API)
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+## Regras de Negócio
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+| Raridade | Probabilidade | Personagens |
+|----------|---------------|-------------|
+| Comum | 70% | Goblin, Soldado, Aprendiz |
+| Raro | 25% | Cavaleiro, Feiticeira, Assassino |
+| Lendário | 5% | Sung Jin-Woo, Gilgamesh, Goku |
 
-## Add your files
+- Cada invocação gera um personagem por meio do **Factory Method**.
+- Se o personagem **já existe** no inventário, **nenhum objeto novo é mantido**: o atributo `nivelConstelacao` do personagem existente é incrementado (ex.: Goku duplicado vira **Goku C2**).
 
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+## Como Executar
+
+### Backend
+
+```bash
+mvn compile
+mvn exec:java
+```
+
+O servidor sobe em `http://localhost:8080`.
+
+### Roteiro de testes (console)
+
+```bash
+mvn compile
+mvn exec:java -Dexec.mainClass=com.gacha.MainTest
+```
+
+### Frontend
+
+Com o backend rodando, abra `frontend/index.html` no navegador.
+
+## Endpoints
+
+| Método | Rota | Descrição |
+|--------|------|-----------|
+| POST | `/gacha/invocar` | Realiza uma invocação e retorna o personagem sorteado |
+| GET | `/inventario` | Lista todo o inventário |
+| GET | `/inventario/{nome}` | Busca um personagem pelo nome (404 se não existir) |
+
+## Estrutura do Projeto
 
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/bernardolops777-group/sistema-gacha.git
-git branch -M main
-git push -uf origin main
+src/main/java/com/gacha/
+├── controller/   GachaController (endpoints HTTP)
+├── service/      SistemaGacha (sorteio e regras)
+├── factory/      PersonagemFactory + fábricas concretas
+├── model/        Personagem, Guerreiro, Mago, Arqueiro, ResultadoInvocacao
+├── repository/   Inventario (Map<String, Personagem>)
+├── exception/    Exceções customizadas
+├── interfaces/   Invocavel
+├── enums/        Raridade
+├── Main.java     Inicia o servidor
+└── MainTest.java Roteiro de 8 testes
+frontend/
+├── index.html
+├── style.css
+└── script.js
 ```
 
-## Integrate with your tools
+## Diagrama UML (Mermaid)
 
-* [Set up project integrations](https://gitlab.com/bernardolops777-group/sistema-gacha/-/settings/integrations)
+```mermaid
+classDiagram
+    direction TB
 
-## Collaborate with your team
+    class Invocavel {
+        <<interface>>
+        +invocar() void
+    }
 
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+    class Raridade {
+        <<enumeration>>
+        COMUM
+        RARO
+        LENDARIO
+        -descricao : String
+        -probabilidade : int
+        +getDescricao() String
+        +getProbabilidade() int
+    }
 
-## Test and Deploy
+    class Personagem {
+        <<abstract>>
+        -id : String
+        -nome : String
+        -raridade : Raridade
+        -nivelConstelacao : int
+        -classe : String
+        #Personagem(nome, raridade, classe)
+        +exibirInfo()* void
+        +obterDescricao() String
+        +invocar() void
+        +getNome() String
+        +setNivelConstelacao(int) void
+    }
 
-Use the built-in continuous integration in GitLab.
+    class Guerreiro {
+        +Guerreiro(nome, raridade)
+        +exibirInfo() void
+    }
+    class Mago {
+        +Mago(nome, raridade)
+        +exibirInfo() void
+    }
+    class Arqueiro {
+        +Arqueiro(nome, raridade)
+        +exibirInfo() void
+    }
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
+    class PersonagemFactory {
+        <<abstract>>
+        -nome : String
+        -raridade : Raridade
+        #getNome() String
+        #getRaridade() Raridade
+        +criarPersonagem()* Personagem
+    }
+    class GuerreiroFactory {
+        +criarPersonagem() Personagem
+    }
+    class MagoFactory {
+        +criarPersonagem() Personagem
+    }
+    class ArqueiroFactory {
+        +criarPersonagem() Personagem
+    }
 
-***
+    class Inventario {
+        -personagens : Map~String, Personagem~
+        +adicionarPersonagem(Personagem) void
+        +listarPersonagens() List~Personagem~
+        +buscarPersonagem(String) Personagem
+        +quantidadePersonagens() int
+        +incrementarConstelacao(String) Personagem
+    }
 
-# Editing this README
+    class SistemaGacha {
+        -inventario : Inventario
+        -random : Random
+        -bancoDePersonagens : Map~Raridade, List~PersonagemFactory~~
+        +realizarInvocacao() ResultadoInvocacao
+        +sortearRaridade() Raridade
+        +sortearPersonagem(Raridade) PersonagemFactory
+    }
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+    class GachaController {
+        -sistemaGacha : SistemaGacha
+        -inventario : Inventario
+        +iniciar(int) void
+        -tratarInvocacao(HttpExchange) void
+        -tratarInventario(HttpExchange) void
+    }
 
-## Suggestions for a good README
+    class InventarioException
+    class PersonagemDuplicadoException
+    class InvocacaoInvalidaException
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+    Invocavel <|.. Personagem : implementa
+    Personagem <|-- Guerreiro : herança
+    Personagem <|-- Mago : herança
+    Personagem <|-- Arqueiro : herança
+    Personagem --> Raridade : usa
 
-## Name
-Choose a self-explaining name for your project.
+    PersonagemFactory <|-- GuerreiroFactory : herança
+    PersonagemFactory <|-- MagoFactory : herança
+    PersonagemFactory <|-- ArqueiroFactory : herança
+    PersonagemFactory ..> Personagem : cria (Factory Method)
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+    Inventario o-- Personagem : agregação
+    SistemaGacha o-- Inventario : agregação
+    SistemaGacha *-- PersonagemFactory : composição
+    GachaController *-- SistemaGacha : composição
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+    InventarioException <|-- PersonagemDuplicadoException : herança
+    Inventario ..> InventarioException : lança
+    SistemaGacha ..> InvocacaoInvalidaException : lança
+```
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+## Decisões de Design
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+### 1. Por que `Personagem` é classe abstrata e não interface?
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+`Personagem` carrega **estado** (id, nome, raridade, nivelConstelacao, classe) e **comportamento concreto compartilhado** (`obterDescricao()`, `invocar()`, getters/setters). Interfaces não armazenam estado de instância. A classe abstrata permite reutilizar atributos e código comum entre Guerreiro, Mago e Arqueiro, enquanto força cada filha a implementar `exibirInfo()`. A interface `Invocavel` é usada onde cabe uma interface: definir apenas um **contrato de capacidade** (ser invocável), sem estado.
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+### 2. Como funciona o Factory Method?
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+`PersonagemFactory` declara o método abstrato `criarPersonagem()`. Cada fábrica concreta (`GuerreiroFactory`, `MagoFactory`, `ArqueiroFactory`) decide **qual subclasse concreta** de `Personagem` instanciar. O `SistemaGacha` trabalha apenas com o tipo abstrato `PersonagemFactory`: ele sorteia uma fábrica e chama `criarPersonagem()` sem conhecer a classe concreta criada. Isso desacopla a lógica de sorteio da lógica de criação e permite adicionar novas classes de personagem sem alterar o serviço (princípio **Open/Closed**).
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+### 3. Como funciona o Polimorfismo?
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+O sistema percorre uma `List<Personagem>` e chama `personagem.exibirInfo()`. Em tempo de execução, a JVM faz o **despacho dinâmico**: se o objeto é um `Guerreiro`, executa a versão do Guerreiro; se é um `Mago`, a do Mago; e assim por diante. O código cliente é escrito contra a abstração (`Personagem`), mas o comportamento varia conforme o tipo concreto. O Teste 7 do `MainTest` demonstra isso no console.
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+### 4. Como o Inventário evita duplicações?
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+O `Inventario` usa `Map<String, Personagem>` com o **nome como chave**, garantindo unicidade por construção. Ao adicionar, se a chave já existe, `adicionarPersonagem()` lança `PersonagemDuplicadoException`. O `SistemaGacha` captura essa exceção e, em vez de manter um novo objeto, chama `incrementarConstelacao()`, que **reaproveita o mesmo objeto** já armazenado e apenas incrementa `nivelConstelacao` (Goku → Goku C2).
 
-## License
-For open source projects, say how it is licensed.
+### 5. Como as exceções protegem as regras de negócio?
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+As exceções customizadas tornam as violações de regra **explícitas e impossíveis de ignorar** (checked exceptions):
+
+- `PersonagemDuplicadoException` impede silenciosamente sobrescrever ou duplicar personagens e dispara o fluxo de constelação.
+- `InventarioException` impede que buscas inválidas retornem `null` e causem `NullPointerException` adiante; o controller a converte em HTTP 404.
+- `InvocacaoInvalidaException` bloqueia invocações com parâmetros inválidos, convertida em HTTP 400.
+
+O tratamento com `try/catch/finally` (visível no `SistemaGacha`, no `GachaController` e no `MainTest`) garante que cada falha tenha resposta controlada e que blocos de finalização sempre executem.

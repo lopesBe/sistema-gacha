@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Gacha RPG</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="titulo">⚔️ Sistema Gacha RPG ⚔️</h1>
+
+        <div class="botoes">
+            <button id="btn-invocar" class="btn btn-invocar">✨ Invocar Personagem</button>
+            <button id="btn-listar" class="btn btn-listar">📜 Listar Inventário</button>
+        </div>
+
+        <div id="mensagem" class="mensagem oculto"></div>
+
+        <div id="resultado" class="card-resultado oculto">
+            <h2 id="res-nome"></h2>
+            <p><strong>Classe:</strong> <span id="res-classe"></span></p>
+            <p><strong>Raridade:</strong> <span id="res-raridade"></span></p>
+            <p><strong>Constelação:</strong> <span id="res-constelacao"></span></p>
+        </div>
+
+        <div class="inventario">
+            <h2>📦 Inventário</h2>
+            <table id="tabela-inventario">
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Classe</th>
+                        <th>Raridade</th>
+                        <th>Constelação</th>
+                    </tr>
+                </thead>
+                <tbody id="corpo-tabela">
+                    <tr><td colspan="4" class="vazio">Inventário vazio</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

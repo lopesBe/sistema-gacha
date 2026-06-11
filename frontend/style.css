@@ -1,0 +1,222 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: radial-gradient(circle at top, #1b1035 0%, #0d0a1a 60%, #060410 100%);
+    color: #e8e3ff;
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.titulo {
+    text-align: center;
+    font-size: 2.4rem;
+    background: linear-gradient(90deg, #f5c542, #ff8c42, #f5c542);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 30px;
+}
+
+.botoes {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    border: none;
+    border-radius: 12px;
+    padding: 14px 28px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    color: #fff;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.btn-invocar {
+    background: linear-gradient(135deg, #7b2ff7, #f107a3);
+    box-shadow: 0 6px 20px rgba(123, 47, 247, 0.4);
+}
+
+.btn-listar {
+    background: linear-gradient(135deg, #1d976c, #2fd38a);
+    box-shadow: 0 6px 20px rgba(29, 151, 108, 0.4);
+}
+
+.mensagem {
+    text-align: center;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    animation: surgir 0.4s ease;
+}
+
+.mensagem.sucesso {
+    background: rgba(47, 211, 138, 0.15);
+    border: 1px solid #2fd38a;
+    color: #aef5d2;
+}
+
+.mensagem.erro {
+    background: rgba(255, 77, 77, 0.15);
+    border: 1px solid #ff4d4d;
+    color: #ffb3b3;
+}
+
+.oculto {
+    display: none !important;
+}
+
+.card-resultado {
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid #555;
+    border-radius: 16px;
+    padding: 24px;
+    text-align: center;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+}
+
+.card-resultado h2 {
+    margin-bottom: 12px;
+    font-size: 1.8rem;
+}
+
+.card-resultado p {
+    margin: 6px 0;
+}
+
+.card-resultado.comum {
+    border-color: #8aa0b8;
+    box-shadow: 0 0 25px rgba(138, 160, 184, 0.35);
+}
+
+.card-resultado.raro {
+    border-color: #9b59f5;
+    box-shadow: 0 0 25px rgba(155, 89, 245, 0.45);
+}
+
+.card-resultado.lendario {
+    border-color: #f5c542;
+    box-shadow: 0 0 35px rgba(245, 197, 66, 0.55);
+}
+
+.revelar {
+    animation: revelar 0.6s ease;
+}
+
+@keyframes revelar {
+    0% {
+        transform: scale(0.6) rotate(-3deg);
+        opacity: 0;
+    }
+    60% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes surgir {
+    from {
+        transform: translateY(-8px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.inventario {
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+}
+
+.inventario h2 {
+    margin-bottom: 16px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+th {
+    color: #f5c542;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+}
+
+tbody tr {
+    transition: background 0.2s;
+}
+
+tbody tr:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.vazio {
+    text-align: center;
+    color: #888;
+    font-style: italic;
+}
+
+.badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.badge.comum {
+    background: rgba(138, 160, 184, 0.2);
+    color: #b8c9da;
+    border: 1px solid #8aa0b8;
+}
+
+.badge.raro {
+    background: rgba(155, 89, 245, 0.2);
+    color: #cdb0ff;
+    border: 1px solid #9b59f5;
+}
+
+.badge.lendario {
+    background: rgba(245, 197, 66, 0.2);
+    color: #ffe49a;
+    border: 1px solid #f5c542;
+}
