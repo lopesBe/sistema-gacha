@@ -59,6 +59,39 @@ body {
     color: #cdb0ff;
 }
 
+.cambio {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+.taxa {
+    font-size: 0.9rem;
+    color: #9fe8ff;
+}
+
+#qtd-moedas {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    padding: 10px 14px;
+    color: #fff;
+    width: 150px;
+}
+
+#qtd-moedas:focus {
+    outline: none;
+    border-color: #4aa3ff;
+}
+
+.btn-trocar {
+    background: linear-gradient(135deg, #1f6fd1, #4aa3ff);
+    box-shadow: 0 6px 20px rgba(74, 163, 255, 0.4);
+}
+
 .btn {
     border: none;
     border-radius: 12px;

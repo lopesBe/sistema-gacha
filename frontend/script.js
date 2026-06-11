@@ -28,7 +28,28 @@ let tempoRestanteMs = 0;
 
 document.getElementById('btn-continuar').addEventListener('click', () => overlay.classList.add('oculto'));
 btnDiaria.addEventListener('click', resgatarDiaria);
+document.getElementById('btn-trocar').addEventListener('click', trocarMoedas);
 campoBusca.addEventListener('input', renderizarInventario);
+
+async function trocarMoedas() {
+    const campo = document.getElementById('qtd-moedas');
+    const moedas = parseInt(campo.value, 10);
+    if (!moedas || moedas < 5 || moedas % 5 !== 0) {
+        mostrarMensagem('Informe uma quantidade múltipla de 5 moedas (5 🪙 = 1 💎).', 'erro');
+        return;
+    }
+    if (!confirm(`Trocar ${moedas} moedas por ${moedas / 5} gemas?`)) return;
+    try {
+        const resposta = await fetch(`${API}/cambio/trocar/${moedas}`, { method: 'POST' });
+        const dados = await resposta.json();
+        if (!resposta.ok) throw new Error(dados.erro || 'Falha na troca');
+        atualizarJogador(dados.jogador);
+        campo.value = '';
+        mostrarMensagem(dados.mensagem, 'sucesso');
+    } catch (erro) {
+        mostrarMensagem(erro.message, 'erro');
+    }
+}
 
 montarFiltros();
 carregarTudo();

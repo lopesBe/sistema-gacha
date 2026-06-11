@@ -56,6 +56,7 @@ public class GachaController {
         servidor = HttpServer.create(new InetSocketAddress(porta), 0);
         servidor.createContext("/jogador", this::tratarJogador);
         servidor.createContext("/diaria/resgatar", this::tratarDiaria);
+        servidor.createContext("/cambio", this::tratarCambio);
         servidor.createContext("/caixas", this::tratarCaixas);
         servidor.createContext("/inventario", this::tratarInventario);
         servidor.createContext("/historico", this::tratarHistorico);

@@ -9,6 +9,8 @@ public class Jogador {
 
     public static final int GEMAS_INICIAIS = 45;
     public static final int RECOMPENSA_DIARIA = 45;
+    /** Taxa de câmbio: 5 moedas = 1 gema. */
+    public static final int TAXA_CAMBIO = 5;
 
     private int gemas;
     private int moedas;

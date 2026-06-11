@@ -230,6 +230,28 @@ public class SistemaCaixas {
         return valor;
     }
 
+    /**
+     * Troca moedas por gemas na taxa fixa (5 moedas = 1 gema).
+     * Exige múltiplos da taxa e saldo suficiente de moedas.
+     */
+    public int trocarMoedasPorGemas(int moedas) throws InvocacaoInvalidaException {
+        if (moedas < Jogador.TAXA_CAMBIO || moedas % Jogador.TAXA_CAMBIO != 0) {
+            throw new InvocacaoInvalidaException(
+                    "Quantidade inválida: a troca exige múltiplos de "
+                            + Jogador.TAXA_CAMBIO + " moedas.");
+        }
+        if (moedas > jogador.getMoedas()) {
+            throw new InvocacaoInvalidaException(
+                    "Moedas insuficientes! Necessário: " + moedas
+                            + ", saldo atual: " + jogador.getMoedas() + ".");
+        }
+        int gemas = moedas / Jogador.TAXA_CAMBIO;
+        jogador.setMoedas(jogador.getMoedas() - moedas);
+        jogador.adicionarGemas(gemas);
+        salvar();
+        return gemas;
+    }
+
     private EntradaLoot sortearEntrada(List<EntradaLoot> tabela) {
         int total = tabela.stream().mapToInt(EntradaLoot::getPeso).sum();
         int sorteio = random.nextInt(total);

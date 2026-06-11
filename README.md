@@ -15,6 +15,7 @@ Projeto acadêmico que simula uma economia completa de **loot boxes**, inspirada
 - Novo jogador recebe **45 gemas iniciais**.
 - **Recompensa diária:** +45 gemas a cada 24 horas, com contador regressivo e bloqueio de resgate duplo.
 - Itens podem ser **vendidos** por gemas, dando utilidade às duplicatas.
+- **Câmbio:** moedas podem ser trocadas por gemas na taxa de **5 🪙 = 1 💎**, em múltiplos de 5 (`POST /cambio/trocar/{moedas}`). A taxa fica em `Jogador.TAXA_CAMBIO` e pode ser ajustada sem alterar a lógica.
 - A economia incentiva juntar gemas para caixas superiores, que têm retorno esperado melhor.
 
 ### Caixas e custos
