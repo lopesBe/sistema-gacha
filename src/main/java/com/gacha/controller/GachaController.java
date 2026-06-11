@@ -91,6 +91,36 @@ public class GachaController {
         }
     }
 
+    private void tratarCambio(HttpExchange exchange) throws IOException {
+        aplicarCors(exchange);
+        String metodo = exchange.getRequestMethod();
+        if ("OPTIONS".equalsIgnoreCase(metodo)) {
+            exchange.sendResponseHeaders(204, -1);
+            return;
+        }
+        String caminho = exchange.getRequestURI().getPath();
+        if ("POST".equalsIgnoreCase(metodo) && caminho.startsWith("/cambio/trocar/")) {
+            String valor = caminho.substring("/cambio/trocar/".length());
+            int moedas;
+            try {
+                moedas = Integer.parseInt(valor);
+            } catch (NumberFormatException e) {
+                responder(exchange, 400, "{\"erro\":\"Quantidade de moedas inválida: " + valor + "\"}");
+                return;
+            }
+            try {
+                int gemas = sistemaCaixas.trocarMoedasPorGemas(moedas);
+                responder(exchange, 200, "{\"mensagem\":\"Troca realizada: " + moedas
+                        + " moedas por " + gemas + " gemas!\",\"gemasRecebidas\":" + gemas
+                        + ",\"jogador\":" + jogadorJson() + "}");
+            } catch (InvocacaoInvalidaException e) {
+                responder(exchange, 400, "{\"erro\":\"" + e.getMessage() + "\"}");
+            }
+            return;
+        }
+        responder(exchange, 405, "{\"erro\":\"Rota ou método não suportado.\"}");
+    }
+
     private void tratarCaixas(HttpExchange exchange) throws IOException {
         aplicarCors(exchange);
         String metodo = exchange.getRequestMethod();

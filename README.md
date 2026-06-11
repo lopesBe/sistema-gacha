@@ -67,6 +67,7 @@ Com o servidor rodando, abra `frontend/index.html` no navegador.
 | GET | `/inventario` | Lista o inventário com quantidades e valores de venda |
 | GET | `/inventario/{nome}` | Busca um item pelo nome (404 se não existir) |
 | POST | `/inventario/vender/{nome}` | Vende 1 unidade do item e credita gemas |
+| POST | `/cambio/trocar/{moedas}` | Troca moedas por gemas (5 moedas = 1 gema, múltiplos de 5) |
 | GET | `/historico` | Últimas recompensas (item, raridade, caixa, data) |
 
 ## Estrutura do Projeto
