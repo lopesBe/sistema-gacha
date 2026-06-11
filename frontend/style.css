@@ -9,36 +9,60 @@ body {
     background: radial-gradient(circle at top, #1b1035 0%, #0d0a1a 60%, #060410 100%);
     color: #e8e3ff;
     min-height: 100vh;
-    padding: 40px 20px;
+    padding: 30px 16px;
 }
 
 .container {
-    max-width: 900px;
+    max-width: 1000px;
     margin: 0 auto;
 }
 
-.titulo {
+.topo {
     text-align: center;
-    font-size: 2.4rem;
+    margin-bottom: 24px;
+}
+
+.titulo {
+    font-size: 2.2rem;
     background: linear-gradient(90deg, #f5c542, #ff8c42, #f5c542);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    margin-bottom: 30px;
+    margin-bottom: 14px;
 }
 
-.botoes {
+.saldos {
     display: flex;
     justify-content: center;
-    gap: 16px;
-    margin-bottom: 24px;
+    gap: 14px;
+    margin-bottom: 14px;
     flex-wrap: wrap;
+}
+
+.saldo {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+    padding: 8px 18px;
+    font-weight: bold;
+}
+
+.diaria {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.contador {
+    font-size: 0.9rem;
+    color: #cdb0ff;
 }
 
 .btn {
     border: none;
     border-radius: 12px;
-    padding: 14px 28px;
+    padding: 12px 24px;
     font-size: 1rem;
     font-weight: bold;
     cursor: pointer;
@@ -47,20 +71,16 @@ body {
 }
 
 .btn:hover {
-    transform: translateY(-3px);
+    transform: translateY(-2px);
 }
 
 .btn:disabled {
-    opacity: 0.6;
-    cursor: wait;
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
 }
 
-.btn-invocar {
-    background: linear-gradient(135deg, #7b2ff7, #f107a3);
-    box-shadow: 0 6px 20px rgba(123, 47, 247, 0.4);
-}
-
-.btn-listar {
+.btn-diaria {
     background: linear-gradient(135deg, #1d976c, #2fd38a);
     box-shadow: 0 6px 20px rgba(29, 151, 108, 0.4);
 }
@@ -89,83 +109,142 @@ body {
     display: none !important;
 }
 
-.card-resultado {
+.secao-titulo {
+    margin: 26px 0 14px;
+    color: #f5c542;
+}
+
+.grade-caixas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.card-caixa {
     background: rgba(255, 255, 255, 0.05);
     border: 2px solid #555;
     border-radius: 16px;
-    padding: 24px;
+    padding: 20px;
     text-align: center;
-    margin-bottom: 30px;
     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+    transition: transform 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 
-.card-resultado h2 {
-    margin-bottom: 12px;
-    font-size: 1.8rem;
+.card-caixa:hover {
+    transform: translateY(-4px);
 }
 
-.card-resultado p {
-    margin: 6px 0;
+.caixa-icone {
+    font-size: 3rem;
 }
 
-.card-resultado.comum {
-    border-color: #8aa0b8;
-    box-shadow: 0 0 25px rgba(138, 160, 184, 0.35);
+.preco {
+    font-weight: bold;
+    color: #9fe8ff;
 }
 
-.card-resultado.raro {
-    border-color: #9b59f5;
-    box-shadow: 0 0 25px rgba(155, 89, 245, 0.45);
+.caixa-comum {
+    border-color: #9aa7b0;
 }
 
-.card-resultado.lendario {
+.caixa-premium {
+    border-color: #4aa3ff;
+}
+
+.caixa-epica {
+    border-color: #b36bff;
+    box-shadow: 0 0 22px rgba(179, 107, 255, 0.25);
+}
+
+.caixa-lendaria {
     border-color: #f5c542;
-    box-shadow: 0 0 35px rgba(245, 197, 66, 0.55);
+    box-shadow: 0 0 28px rgba(245, 197, 66, 0.3);
 }
 
-.revelar {
-    animation: revelar 0.6s ease;
+details {
+    text-align: left;
+    font-size: 0.85rem;
 }
 
-@keyframes revelar {
-    0% {
-        transform: scale(0.6) rotate(-3deg);
-        opacity: 0;
-    }
-    60% {
-        transform: scale(1.05);
-    }
-    100% {
-        transform: scale(1);
-        opacity: 1;
-    }
+summary {
+    cursor: pointer;
+    color: #cdb0ff;
+    margin-bottom: 6px;
 }
 
-@keyframes surgir {
-    from {
-        transform: translateY(-8px);
-        opacity: 0;
-    }
-    to {
-        transform: translateY(0);
-        opacity: 1;
-    }
+.lista-loot {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    max-height: 170px;
+    overflow-y: auto;
+    padding-right: 4px;
 }
 
-.inventario {
-    background: rgba(255, 255, 255, 0.04);
-    border-radius: 16px;
-    padding: 24px;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+.btn-abrir {
+    background: linear-gradient(135deg, #7b2ff7, #f107a3);
+    box-shadow: 0 6px 20px rgba(123, 47, 247, 0.4);
+    margin-top: auto;
 }
 
-.inventario h2 {
-    margin-bottom: 16px;
+.controles-inventario {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+#busca {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    padding: 10px 14px;
+    color: #fff;
+    min-width: 220px;
+}
+
+#busca:focus {
+    outline: none;
+    border-color: #9b59f5;
+}
+
+.filtros {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.filtro {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #cfc8ea;
+    border-radius: 20px;
+    padding: 6px 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.filtro:hover {
+    border-color: #9b59f5;
+}
+
+.filtro.ativo {
+    background: linear-gradient(135deg, #7b2ff7, #f107a3);
+    color: #fff;
+    border-color: transparent;
 }
 
 table {
     width: 100%;
     border-collapse: collapse;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 16px;
+    overflow: hidden;
 }
 
 th,
@@ -178,12 +257,8 @@ td {
 th {
     color: #f5c542;
     text-transform: uppercase;
-    font-size: 0.85rem;
+    font-size: 0.8rem;
     letter-spacing: 1px;
-}
-
-tbody tr {
-    transition: background 0.2s;
 }
 
 tbody tr:hover {
@@ -197,26 +272,156 @@ tbody tr:hover {
 }
 
 .badge {
-    padding: 4px 12px;
+    padding: 3px 10px;
     border-radius: 20px;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: bold;
+    border: 1px solid;
+    background: rgba(255, 255, 255, 0.04);
+    white-space: nowrap;
 }
 
-.badge.comum {
-    background: rgba(138, 160, 184, 0.2);
-    color: #b8c9da;
-    border: 1px solid #8aa0b8;
+.btn-vender {
+    background: linear-gradient(135deg, #c0392b, #e74c3c);
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    padding: 6px 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.15s;
 }
 
-.badge.raro {
-    background: rgba(155, 89, 245, 0.2);
-    color: #cdb0ff;
-    border: 1px solid #9b59f5;
+.btn-vender:hover {
+    transform: scale(1.05);
 }
 
-.badge.lendario {
-    background: rgba(245, 197, 66, 0.2);
-    color: #ffe49a;
-    border: 1px solid #f5c542;
+.historico {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.historico li {
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 10px;
+    padding: 10px 14px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.historico .data {
+    color: #8d86a8;
+    font-size: 0.82rem;
+    margin-left: auto;
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(4, 2, 12, 0.88);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+}
+
+.caixa-animada {
+    font-size: 7rem;
+}
+
+.tremer {
+    animation: tremer 0.35s ease-in-out infinite;
+}
+
+@keyframes tremer {
+    0%, 100% {
+        transform: rotate(-6deg) scale(1);
+    }
+    50% {
+        transform: rotate(6deg) scale(1.12);
+    }
+}
+
+.card-recompensa {
+    background: #15102b;
+    border: 3px solid #555;
+    border-radius: 20px;
+    padding: 34px 48px;
+    text-align: center;
+    animation: revelar 0.55s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+    max-width: 90vw;
+}
+
+.rec-icone {
+    font-size: 4rem;
+}
+
+.rec-raridade {
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.rec-extra {
+    color: #b9b3d4;
+    font-size: 0.9rem;
+}
+
+.raridade-lendario {
+    animation: revelar 0.55s ease, brilhar 1.6s ease-in-out infinite;
+}
+
+.raridade-exclusivo {
+    animation: revelar 0.55s ease, pulsar 1.2s ease-in-out infinite;
+}
+
+@keyframes revelar {
+    0% {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+    60% {
+        transform: scale(1.06);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes brilhar {
+    0%, 100% {
+        box-shadow: 0 0 25px rgba(245, 197, 66, 0.45);
+    }
+    50% {
+        box-shadow: 0 0 60px rgba(245, 197, 66, 0.85);
+    }
+}
+
+@keyframes pulsar {
+    0%, 100% {
+        box-shadow: 0 0 25px rgba(255, 77, 77, 0.5);
+    }
+    50% {
+        box-shadow: 0 0 65px rgba(255, 77, 77, 0.9);
+    }
+}
+
+@keyframes surgir {
+    from {
+        transform: translateY(-8px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
 }

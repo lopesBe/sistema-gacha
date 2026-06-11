@@ -8,37 +8,64 @@
 </head>
 <body>
     <div class="container">
-        <h1 class="titulo">⚔️ Sistema Gacha RPG ⚔️</h1>
-
-        <div class="botoes">
-            <button id="btn-invocar" class="btn btn-invocar">✨ Invocar Personagem</button>
-            <button id="btn-listar" class="btn btn-listar">📜 Listar Inventário</button>
-        </div>
+        <header class="topo">
+            <h1 class="titulo">⚔️ Sistema Gacha RPG ⚔️</h1>
+            <div class="saldos">
+                <span class="saldo">💎 <span id="saldo-gemas">0</span> gemas</span>
+                <span class="saldo">🪙 <span id="saldo-moedas">0</span> moedas</span>
+            </div>
+            <div class="diaria">
+                <button id="btn-diaria" class="btn btn-diaria">🎁 Resgatar Recompensa Diária</button>
+                <span id="contador-diaria" class="contador oculto"></span>
+            </div>
+        </header>
 
         <div id="mensagem" class="mensagem oculto"></div>
 
-        <div id="resultado" class="card-resultado oculto">
-            <h2 id="res-nome"></h2>
-            <p><strong>Classe:</strong> <span id="res-classe"></span></p>
-            <p><strong>Raridade:</strong> <span id="res-raridade"></span></p>
-            <p><strong>Constelação:</strong> <span id="res-constelacao"></span></p>
-        </div>
+        <section>
+            <h2 class="secao-titulo">📦 Caixas</h2>
+            <div id="grade-caixas" class="grade-caixas"></div>
+        </section>
 
-        <div class="inventario">
-            <h2>📦 Inventário</h2>
+        <section>
+            <h2 class="secao-titulo">🎒 Inventário</h2>
+            <div class="controles-inventario">
+                <input id="busca" type="text" placeholder="Buscar por nome...">
+                <div id="filtros" class="filtros"></div>
+            </div>
             <table id="tabela-inventario">
                 <thead>
                     <tr>
                         <th>Nome</th>
-                        <th>Classe</th>
+                        <th>Tipo</th>
                         <th>Raridade</th>
-                        <th>Constelação</th>
+                        <th>Qtd</th>
+                        <th>Venda</th>
+                        <th></th>
                     </tr>
                 </thead>
-                <tbody id="corpo-tabela">
-                    <tr><td colspan="4" class="vazio">Inventário vazio</td></tr>
+                <tbody id="corpo-inventario">
+                    <tr><td colspan="6" class="vazio">Inventário vazio</td></tr>
                 </tbody>
             </table>
+        </section>
+
+        <section>
+            <h2 class="secao-titulo">🕘 Últimas Recompensas</h2>
+            <ul id="lista-historico" class="historico">
+                <li class="vazio">Nenhuma recompensa ainda</li>
+            </ul>
+        </section>
+    </div>
+
+    <div id="overlay" class="overlay oculto">
+        <div id="caixa-animada" class="caixa-animada">📦</div>
+        <div id="card-recompensa" class="card-recompensa oculto">
+            <div id="rec-icone" class="rec-icone"></div>
+            <h2 id="rec-nome"></h2>
+            <p id="rec-raridade" class="rec-raridade"></p>
+            <p id="rec-extra" class="rec-extra"></p>
+            <button id="btn-continuar" class="btn btn-diaria">Continuar</button>
         </div>
     </div>
 
